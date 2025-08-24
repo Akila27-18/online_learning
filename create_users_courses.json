@@ -1,0 +1,93 @@
+[
+  {
+    "model": "lms.user",
+    "pk": 1,
+    "fields": {
+      "username": "alice",
+      "email": "alice@example.com",
+      "role": "instructor",
+      "password": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "lms.user",
+    "pk": 2,
+    "fields": {
+      "username": "bob",
+      "email": "bob@example.com",
+      "role": "student",
+      "password": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "lms.course",
+    "pk": 1,
+    "fields": {
+      "instructor": 1,
+      "title": "Python for Beginners",
+      "description": "Learn Python from scratch with hands-on exercises.",
+      "price": "49.99",
+      "category": "dev",
+      "image": null,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "lms.course",
+    "pk": 2,
+    "fields": {
+      "instructor": 1,
+      "title": "UI Design Fundamentals",
+      "description": "Master layout, color, and typography.",
+      "price": "59.00",
+      "category": "design",
+      "image": null,
+      "created_at": "2024-01-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "lms.lesson",
+    "pk": 1,
+    "fields": {
+      "course": 1,
+      "title": "Intro to Python",
+      "video_link": "https://www.youtube.com/embed/kqtD5dpn9C8",
+      "pdf": null,
+      "position": 1
+    }
+  },
+  {
+    "model": "lms.lesson",
+    "pk": 2,
+    "fields": {
+      "course": 1,
+      "title": "Data Types",
+      "video_link": "https://www.youtube.com/embed/_uQrJ0TkZlc",
+      "pdf": null,
+      "position": 2
+    }
+  },
+  {
+    "model": "lms.lesson",
+    "pk": 3,
+    "fields": {
+      "course": 2,
+      "title": "Design Principles",
+      "video_link": "https://www.youtube.com/embed/3-NTv0CdFCk",
+      "pdf": null,
+      "position": 1
+    }
+  },
+  {
+    "model": "lms.enrollment",
+    "pk": 1,
+    "fields": {
+      "student": 2,
+      "course": 1,
+      "progress": 30,
+      "created_at": "2024-01-05T00:00:00Z"
+    }
+  }
+]

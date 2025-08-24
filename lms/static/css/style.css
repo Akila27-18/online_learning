@@ -1,0 +1,17 @@
+:root{
+  --brand-primary:#2b59c3;
+  --brand-secondary:#f5f7ff;
+}
+
+*{ box-sizing: border-box; }
+body{ font-family: 'Roboto', system-ui, -apple-system, Segoe UI, Arial, sans-serif; }
+.bg-primary{ background-color: var(--brand-primary)!important; }
+.btn-primary{ background-color: var(--brand-primary); border-color: var(--brand-primary); }
+.btn-outline-primary{ color: var(--brand-primary); border-color: var(--brand-primary); }
+.btn-outline-primary:hover{ background: var(--brand-primary); color:#fff; }
+
+.card{ border-radius: 0.8rem; }
+.navbar{ border-bottom-left-radius: .5rem; border-bottom-right-radius: .5rem; }
+.object-fit-cover{ object-fit: cover; }
+
+form input, form select, form textarea{ border-radius: .5rem; }

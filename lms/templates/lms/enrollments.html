@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}My Enrollments · LMS{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My Enrollments</h1>
+<div class="row g-3">
+  {% for e in enrollments %}
+  <div class="col-12 col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5">{{ e.course.title }}</h2>
+        <p class="text-muted">Progress: {{ e.progress }}%</p>
+        <div class="mt-auto d-flex gap-2">
+          <a class="btn btn-primary btn-sm" href="{{ e.course.get_absolute_url }}">Go to course</a>
+          {% if e.course.lessons.first %}
+          <a class="btn btn-outline-secondary btn-sm" href="{% url 'lesson_detail' e.course.lessons.first.pk %}">Open first lesson</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>You are not enrolled in any courses yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

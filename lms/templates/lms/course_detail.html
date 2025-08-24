@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.title }} · LMS{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm">
+      {% if object.image %}
+        <img src="{{ object.image.url }}" class="card-img-top" alt="{{ object.title }}">
+      {% endif %}
+      <div class="card-body">
+        <h1 class="h3">{{ object.title }}</h1>
+        <p class="text-muted">{{ object.get_category_display }} · by {{ object.instructor.username }}</p>
+        <p class="mb-0">{{ object.description }}</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h2 class="h5">Lessons</h2>
+        <ol class="list-group list-group-numbered">
+          {% for lesson in lessons %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <a href="{% url 'lesson_detail' lesson.pk %}">{{ lesson.title }}</a>
+                {% if lesson.pdf %}<span class="badge text-bg-secondary ms-2">PDF</span>{% endif %}
+              </div>
+              <a class="btn btn-sm btn-outline-secondary" target="_blank" href="{{ lesson.video_link }}">Watch</a>
+            </li>
+          {% empty %}
+            <li class="list-group-item">No lessons yet.</li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="h5 mb-0">${{ object.price }}</span>
+          {% if user == object.instructor %}
+            <div class="btn-group">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'course_edit' object.pk %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'course_delete' object.pk %}">Delete</a>
+            </div>
+          {% endif %}
+        </div>
+        {% if user.is_authenticated and user.is_student %}
+          {% if enrolled %}
+            <div class="mb-2">
+              <strong>Your Progress:</strong>
+              <form method="post" action="{% url 'update_progress' enrollment.id %}">{% csrf_token %}
+                <div class="input-group mt-1">
+                  {{ progress_form.progress }}
+                  <button class="btn btn-primary" type="submit">Save</button>
+                </div>
+              </form>
+            </div>
+            <a href="{% url 'my_enrollments' %}" class="btn btn-outline-secondary w-100">View all enrollments</a>
+          {% else %}
+            <a href="{% url 'enroll' object.pk %}" class="btn btn-primary w-100">Enroll now</a>
+          {% endif %}
+        {% else %}
+          <p class="small text-muted">Login as a student to enroll and track progress.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
